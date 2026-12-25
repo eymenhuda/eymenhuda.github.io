@@ -5,6 +5,7 @@
 Bilgisayar Programcılığı, yazılım, AOSP geliştirme ve PC donanımı alanlarındaki çalışmalarımı tanıtan kişisel portföy sitem.
 
 - **Canlı site:** [eymenhuda.github.io](https://eymenhuda.github.io/)
+- **Destek:** [☕ Buy Me a Coffee](https://buymeacoffee.com/eymenhuda)
 - **İçerik:** Eğitim, deneyim, yetenekler ve sertifikalar
 - **Dil desteği:** Türkçe ve İngilizce
 - **Teknolojiler:** HTML, Tailwind CSS ve JavaScript
@@ -17,6 +18,7 @@ Siteyi güncellemek için `index.html` dosyasını düzenleyip değişiklikleri 
 Personal portfolio presenting my work in Computer Programming, software, AOSP development, and PC hardware.
 
 - **Live site:** [eymenhuda.github.io](https://eymenhuda.github.io/)
+- **Support:** [☕ Buy Me a Coffee](https://buymeacoffee.com/eymenhuda)
 - **Sections:** Education, experience, skills, and certificates
 - **Languages:** Turkish and English
 - **Technologies:** HTML, Tailwind CSS, and JavaScript
