@@ -153,19 +153,35 @@ async function main() {
       return;
     }
     const pmDelayMatch = /(?:\?|&)plddelay=(\d+)\b/.exec(window.location.search);
-    const pmDelay = pmDelayMatch ? Math.max(0, Math.min(60000, Number(pmDelayMatch[1]))) : 3000;
     // NOTE: must be an UNCOMPRESSED host. GitHub Pages (and many CDNs) gzip
     // this .elf (Content-Encoding: gzip), which elfldr's sceHttp fetch cannot
     // handle -- it mallocs Content-Length (the COMPRESSED size) and reads gzip
     // bytes, so the ELF is corrupt/truncated. raw.githubusercontent.com serves
     // it raw: application/octet-stream, real Content-Length, no gzip, 200 direct
     // (no redirect). Change the owner/repo/branch here if you fork or rename.
-    const pmUrl = 'https://raw.githubusercontent.com/eymenhuda/elnino/main/payloads/pldmgr_v0.6.6.elf';
+    let pmUrl = 'https://raw.githubusercontent.com/eymenhuda/elnino/main/payloads/pldmgr_v0.6.6.elf';
+    try {
+      // Local/LAN test server: fetch the ELF from the same origin (fast, no
+      // internet roundtrip, and not gzipped like GitHub Pages).
+      if (/^https?:$/.test(location.protocol) &&
+          /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) {
+        pmUrl = location.origin + '/payloads/pldmgr_v0.6.6.elf';
+      }
+    } catch (e) {}
     const dest = 'http://127.0.0.1:9021/?uri=' + encodeURIComponent(pmUrl);
     logger.info('');
     logger.info('=== Jailbreak complete — loading PS5 Payload Manager v0.6.6 now… ===');
     logger.info(`via elfldr: ${dest}`);
-    setTimeout(() => { try { window.location.href = dest; } catch (e) {} }, pmDelay);
+    const go = () => { try { window.location.href = dest; } catch (e) {} };
+    if (pmDelayMatch) {
+      // Explicit fixed delay override (?plddelay=<ms>).
+      setTimeout(go, Math.max(0, Math.min(60000, Number(pmDelayMatch[1]))));
+    } else {
+      // elfldr needs a moment after the chain returns to bind 127.0.0.1:9021.
+      // Port probing from the page is blocked on PS5 WebKit, so wait 500 ms
+      // (override with ?plddelay=<ms> for tuning).
+      setTimeout(go, 500);
+    }
   } catch (e) {
     logger.error(`pldmgr autoload: ${(e && e.message) || e}`);
   }
